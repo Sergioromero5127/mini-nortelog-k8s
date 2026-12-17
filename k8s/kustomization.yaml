@@ -6,3 +6,5 @@ resources:
   - web
   - envios
   - postgres
+  - adminer
+  - ingress.yaml
