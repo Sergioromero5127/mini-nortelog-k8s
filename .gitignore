@@ -1,0 +1,10 @@
+# Secretos
+.env
+# Kubeconfig (contiene credenciales de administrador del clúster)
+kubeconfig
+kubeconfig*
+*.kubeconfig
+.kube/
+# Varios
+.DS_Store
+*.swp
