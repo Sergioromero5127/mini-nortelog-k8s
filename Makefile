@@ -10,4 +10,4 @@ destroy:
 
 deploy:
 	kubectl apply -k k8s
-	kubectl -n mini-nortelog rollout status deployment/web --timeout=120s
+	kubectl -n mini-nortelog wait --for=condition=available deployment --all --timeout=180s

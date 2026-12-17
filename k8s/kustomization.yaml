@@ -4,3 +4,4 @@ namespace: mini-nortelog
 resources:
   - namespace.yaml
   - web
+  - envios
