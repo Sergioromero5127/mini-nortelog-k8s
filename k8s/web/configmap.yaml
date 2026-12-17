@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-html
+  labels:
+    app: web
+    part-of: mini-nortelog
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <title>NorteLog</title>
+      <style>
+        body { font-family: sans-serif; background: #0f2a43; color: #fff; text-align: center; padding-top: 12vh; }
+        h1 { font-size: 3rem; margin-bottom: 0.2em; }
+        p { font-size: 1.2rem; opacity: 0.85; }
+      </style>
+    </head>
+    <body>
+      <h1>NorteLog</h1>
+      <p>Logística y transporte para el norte</p>
+      <p>Proyecto formativo de Sergio - 17 de diciembre de 2026</p>
+    </body>
+    </html>
