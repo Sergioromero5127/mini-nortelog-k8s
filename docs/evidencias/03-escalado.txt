@@ -1,0 +1,38 @@
+$ kubectl get deploy envios
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+envios   3/3     3            3           77m
+
+$ kubectl scale deploy envios --replicas=5
+deployment.apps/envios scaled
+Waiting for deployment "envios" rollout to finish: 3 out of 5 new replicas have been updated...
+Waiting for deployment "envios" rollout to finish: 3 out of 5 new replicas have been updated...
+Waiting for deployment "envios" rollout to finish: 3 of 5 updated replicas are available...
+Waiting for deployment "envios" rollout to finish: 4 of 5 updated replicas are available...
+deployment "envios" successfully rolled out
+NAME                      READY   STATUS    RESTARTS   AGE   IP           NODE                         NOMINATED NODE   READINESS GATES
+envios-568f8f4fdf-5grvx   1/1     Running   0          32m   10.42.2.13   k3d-mini-nortelog-server-0   <none>           <none>
+envios-568f8f4fdf-8clpj   1/1     Running   0          24s   10.42.2.14   k3d-mini-nortelog-server-0   <none>           <none>
+envios-568f8f4fdf-grqx6   1/1     Running   0          78m   10.42.1.4    k3d-mini-nortelog-agent-1    <none>           <none>
+envios-568f8f4fdf-mslxh   1/1     Running   0          24s   10.42.0.11   k3d-mini-nortelog-agent-0    <none>           <none>
+envios-568f8f4fdf-pd46l   1/1     Running   0          78m   10.42.0.3    k3d-mini-nortelog-agent-0    <none>           <none>
+
+$ 50 peticiones con 5 réplicas (15 s después de escalar)
+     10 Hostname: envios-568f8f4fdf-5grvx
+     10 Hostname: envios-568f8f4fdf-8clpj
+     10 Hostname: envios-568f8f4fdf-grqx6
+     10 Hostname: envios-568f8f4fdf-mslxh
+     10 Hostname: envios-568f8f4fdf-pd46l
+
+$ kubectl scale deploy envios --replicas=2
+deployment.apps/envios scaled
+NAME                      READY   STATUS    RESTARTS   AGE
+envios-568f8f4fdf-grqx6   1/1     Running   0          78m
+envios-568f8f4fdf-pd46l   1/1     Running   0          78m
+
+$ kubectl scale deploy envios --replicas=3   (vuelta al valor del manifiesto)
+deployment.apps/envios scaled
+Waiting for deployment "envios" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "envios" rollout to finish: 2 of 3 updated replicas are available...
+deployment "envios" successfully rolled out
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+envios   3/3     3            3           78m

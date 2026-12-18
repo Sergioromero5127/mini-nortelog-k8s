@@ -1,0 +1,21 @@
+$ kubectl get pods -l app=postgres -o wide   (antes)
+NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+postgres-6bfd9cf6ff-9dmmn   1/1     Running   0          19m   10.42.0.34   k3d-mini-nortelog-agent-0   <none>           <none>
+
+$ kubectl delete pod -l app=postgres
+pod "postgres-6bfd9cf6ff-9dmmn" deleted from mini-nortelog namespace
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+
+$ kubectl get pods -l app=postgres -o wide   (después: Pod nuevo)
+NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+postgres-6bfd9cf6ff-99xp2   1/1     Running   0          8s    10.42.0.35   k3d-mini-nortelog-agent-0   <none>           <none>
+
+$ SELECT * FROM envios;
+ id |  destino  |   estado    
+----+-----------+-------------
+  1 | Bilbao    | En reparto
+  2 | Santander | En tránsito
+  3 | Oviedo    | Entregado
+(3 rows)
+
