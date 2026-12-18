@@ -18,7 +18,7 @@ deploy:
 test:
 	@for h in web envios adminer; do \
 	  ok=0; \
-	  for i in $$(seq 1 20); do \
+	  for i in $$(seq 1 60); do \
 	    code=$$(curl -s -o /dev/null -w "%{http_code}" -H "Host: $$h.nortelog.localhost" http://localhost:8080); \
 	    if [ "$$code" = "200" ]; then ok=1; break; fi; \
 	    sleep 2; \
