@@ -1,0 +1,95 @@
+k3d cluster delete mini-nortelog
+[36mINFO[0m[0002] Deleting cluster 'mini-nortelog'             
+[36mINFO[0m[0009] Deleting cluster network 'k3d-mini-nortelog' 
+[36mINFO[0m[0010] Deleting 1 attached volumes...               
+[36mINFO[0m[0010] Removing cluster details from default kubeconfig... 
+[36mINFO[0m[0010] Removing standalone kubeconfig file (if there is one)... 
+[36mINFO[0m[0010] Successfully deleted cluster mini-nortelog!  
+k3d cluster create --config k3d/cluster.yaml
+[36mINFO[0m[0000] Using config file k3d/cluster.yaml (k3d.io/v1alpha5#simple) 
+[36mINFO[0m[0000] portmapping '8080:80' targets the loadbalancer: defaulting to [servers:*:proxy agents:*:proxy] 
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-mini-nortelog'          
+[36mINFO[0m[0000] Created image volume k3d-mini-nortelog-images 
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0001] Creating node 'k3d-mini-nortelog-server-0'   
+[36mINFO[0m[0001] Starting node 'k3d-mini-nortelog-tools'      
+[36mINFO[0m[0002] Creating node 'k3d-mini-nortelog-agent-0'    
+[36mINFO[0m[0002] Creating node 'k3d-mini-nortelog-agent-1'    
+[36mINFO[0m[0003] Creating LoadBalancer 'k3d-mini-nortelog-serverlb' 
+[36mINFO[0m[0004] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0005] HostIP: using network gateway 172.24.0.1 address 
+[36mINFO[0m[0005] Starting cluster 'mini-nortelog'             
+[36mINFO[0m[0005] Starting servers...                          
+[36mINFO[0m[0009] Starting node 'k3d-mini-nortelog-server-0'   
+[36mINFO[0m[0015] Starting agents...                           
+[36mINFO[0m[0016] Starting node 'k3d-mini-nortelog-agent-1'    
+[36mINFO[0m[0016] Starting node 'k3d-mini-nortelog-agent-0'    
+[36mINFO[0m[0020] Starting helpers...                          
+[36mINFO[0m[0021] Starting node 'k3d-mini-nortelog-serverlb'   
+[36mINFO[0m[0027] Injecting records for hostAliases (incl. host.k3d.internal) and for 4 network members into CoreDNS configmap... 
+[36mINFO[0m[0030] Cluster 'mini-nortelog' created successfully! 
+[36mINFO[0m[0031] You can now use it like this:                
+kubectl cluster-info
+1.27.5-alpine: Pulling from library/nginx
+Digest: sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+Status: Image is up to date for nginx:1.27.5-alpine
+docker.io/library/nginx:1.27.5-alpine
+v1.10.3: Pulling from traefik/whoami
+Digest: sha256:43a68d10b9dfcfc3ffbfe4dd42100dc9aeaf29b3a5636c856337a5940f1b4f1c
+Status: Image is up to date for traefik/whoami:v1.10.3
+docker.io/traefik/whoami:v1.10.3
+16.9-alpine: Pulling from library/postgres
+Digest: sha256:7c688148e5e156d0e86df7ba8ae5a05a2386aaec1e2ad8e6d11bdf10504b1fb7
+Status: Image is up to date for postgres:16.9-alpine
+docker.io/library/postgres:16.9-alpine
+4.8.1: Pulling from library/adminer
+Digest: sha256:34d37131366c5aa84e1693dbed48593ed6f95fb450b576c1a7a59d3a9c9e8802
+Status: Image is up to date for adminer:4.8.1
+docker.io/library/adminer:4.8.1
+docker save --platform linux/amd64 -o /tmp/mini-nortelog-images.tar nginx:1.27.5-alpine traefik/whoami:v1.10.3 postgres:16.9-alpine adminer:4.8.1
+k3d image import /tmp/mini-nortelog-images.tar -c mini-nortelog
+[36mINFO[0m[0002] Importing image(s) into cluster 'mini-nortelog' 
+[36mINFO[0m[0002] Starting new tools node...                   
+[36mINFO[0m[0004] Starting node 'k3d-mini-nortelog-tools'      
+[36mINFO[0m[0004] Saving 1 tarball(s) to shared image volume... 
+[36mINFO[0m[0005] Importing images into nodes...               
+[36mINFO[0m[0005] Importing images from tarball '/k3d/images/k3d-mini-nortelog-images-20261218110938-file-mini-nortelog-images.tar' into node 'k3d-mini-nortelog-server-0'... 
+[36mINFO[0m[0005] Importing images from tarball '/k3d/images/k3d-mini-nortelog-images-20261218110938-file-mini-nortelog-images.tar' into node 'k3d-mini-nortelog-agent-1'... 
+[36mINFO[0m[0005] Importing images from tarball '/k3d/images/k3d-mini-nortelog-images-20261218110938-file-mini-nortelog-images.tar' into node 'k3d-mini-nortelog-agent-0'... 
+[36mINFO[0m[0016] Removing the tarball(s) from image volume... 
+[36mINFO[0m[0018] Removing k3d-tools node...                   
+[36mINFO[0m[0019] Successfully imported image(s)               
+[36mINFO[0m[0019] Successfully imported 1 image(s) into 1 cluster(s) 
+rm -f /tmp/mini-nortelog-images.tar
+kubectl create namespace mini-nortelog --dry-run=client -o yaml | kubectl apply -f -
+namespace/mini-nortelog created
+kubectl -n mini-nortelog create secret generic postgres-credentials --from-env-file=.env --dry-run=client -o yaml | kubectl apply -f -
+secret/postgres-credentials created
+kubectl -n mini-nortelog label secret postgres-credentials app=postgres part-of=mini-nortelog --overwrite
+secret/postgres-credentials labeled
+kubectl apply -k k8s
+namespace/mini-nortelog configured
+configmap/web-html created
+service/adminer created
+service/envios created
+service/postgres created
+service/web created
+persistentvolumeclaim/postgres-data created
+deployment.apps/adminer created
+deployment.apps/envios created
+deployment.apps/postgres created
+deployment.apps/web created
+ingress.networking.k8s.io/nortelog created
+kubectl -n mini-nortelog wait --for=condition=available deployment --all --timeout=180s
+deployment.apps/adminer condition met
+deployment.apps/envios condition met
+deployment.apps/postgres condition met
+deployment.apps/web condition met
+OK   web.nortelog.localhost (HTTP 200)
+OK   envios.nortelog.localhost (HTTP 200)
+OK   adminer.nortelog.localhost (HTTP 200)
+
+real	3m19.128s
+user	0m1.709s
+sys	0m4.132s

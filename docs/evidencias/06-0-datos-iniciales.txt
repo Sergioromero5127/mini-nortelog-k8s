@@ -1,0 +1,9 @@
+CREATE TABLE
+INSERT 0 3
+ id |  destino  |   estado    
+----+-----------+-------------
+  1 | Bilbao    | En reparto
+  2 | Santander | En tránsito
+  3 | Oviedo    | Entregado
+(3 rows)
+

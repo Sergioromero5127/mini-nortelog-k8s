@@ -1,0 +1,38 @@
+10:41:19 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=000 adminer=200 postgres=ok
+10:41:38 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=000 envios=200 adminer=200 postgres=ok
+10:41:55 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:42:10 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:42:27 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:42:43 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:43:00 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:43:16 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:43:33 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:43:49 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:44:06 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:44:22 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:44:39 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:44:54 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:45:11 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:45:27 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:45:44 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:46:00 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:46:18 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:46:33 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:46:52 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:47:09 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:47:28 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:47:43 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:48:01 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:48:16 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:48:33 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:48:49 | nodos: agent-0=Ready agent-1=NotReady server-0=Ready | pods: Terminating=2 Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:49:47 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:50:03 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:50:54 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:51:09 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:51:25 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:51:39 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:51:56 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:52:10 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:52:26 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok
+10:52:41 | nodos: agent-0=Ready agent-1=Ready server-0=Ready | pods: Running=7 | web=200 envios=200 adminer=200 postgres=ok

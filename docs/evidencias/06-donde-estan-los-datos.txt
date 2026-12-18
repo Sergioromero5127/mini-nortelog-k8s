@@ -1,0 +1,29 @@
+Postgres corre en el nodo: k3d-mini-nortelog-agent-0
+
+$ kubectl get pv (tipo de volumen y nodo al que está atado)
+    local:
+      path: /var/lib/rancher/k3s/storage/pvc-46e7480b-6f79-49ec-b873-f9edc6fc1456_mini-nortelog_postgres-data
+    nodeAffinity:
+      required:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/hostname
+            operator: In
+            values:
+            - k3d-mini-nortelog-agent-0
+    persistentVolumeReclaimPolicy: Delete
+    storageClassName: local-path
+    volumeMode: Filesystem
+  status:
+    lastPhaseTransitionTime: "2026-12-18T09:38:30Z"
+
+$ docker exec k3d-mini-nortelog-agent-0 ls /var/lib/rancher/k3s/storage
+pvc-46e7480b-6f79-49ec-b873-f9edc6fc1456_mini-nortelog_postgres-data
+
+$ docker inspect k3d-mini-nortelog-agent-0 (montajes del contenedor del nodo)
+volume  /k3d/images
+volume  /var/log
+volume  /var/lib/cni
+volume  /var/lib/kubelet
+volume  /var/lib/rancher/k3s
+

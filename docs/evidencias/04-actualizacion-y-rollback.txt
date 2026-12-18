@@ -1,0 +1,53 @@
+$ imagen actual de web
+nginx:1.27.5-alpine
+$ kubectl set image deploy/web *=nginx:1.27.4-alpine   (actualización válida)
+deployment.apps/web image updated
+Waiting for deployment "web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "web" rollout to finish: 1 old replicas are pending termination...
+deployment "web" successfully rolled out
+imagen: nginx:1.27.4-alpine   HTTP: 502
+
+$ kubectl set image deploy/web *=nginx:1.99.9-alpine   (actualización rota)
+deployment.apps/web image updated
+NAME                   READY   STATUS             RESTARTS   AGE
+web-59848f7bc-djhfh    0/1     ImagePullBackOff   0          24s
+web-6d7fb6bbfc-4bmrs   1/1     Running            0          29s
+web-6d7fb6bbfc-xfxsm   1/1     Running            0          31s
+HTTP durante la actualización rota: 200
+
+$ kubectl rollout history deploy/web
+deployment.apps/web 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+
+
+$ kubectl rollout undo deploy/web
+Warning: resource deployments/web was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/web rolled back
+deployment "web" successfully rolled out
+NAME                   READY   STATUS        RESTARTS   AGE
+web-59848f7bc-djhfh    0/1     Terminating   0          25s
+web-6d7fb6bbfc-4bmrs   1/1     Running       0          30s
+web-6d7fb6bbfc-xfxsm   1/1     Running       0          32s
+imagen: nginx:1.27.4-alpine   HTTP: 200
+
+$ kubectl apply -k k8s   (vuelta a lo declarado en Git)
+configmap/web-html unchanged
+service/web unchanged
+deployment.apps/adminer unchanged
+deployment.apps/envios unchanged
+deployment.apps/postgres unchanged
+deployment.apps/web configured
+Waiting for deployment "web" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "web" rollout to finish: 1 old replicas are pending termination...
+deployment "web" successfully rolled out
+imagen: nginx:1.27.5-alpine   HTTP: 504

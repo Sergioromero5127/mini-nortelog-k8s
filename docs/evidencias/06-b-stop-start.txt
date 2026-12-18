@@ -1,0 +1,36 @@
+$ make stop
+k3d cluster stop mini-nortelog
+[36mINFO[0m[0001] Stopping cluster 'mini-nortelog'             
+[36mINFO[0m[0021] Stopped cluster 'mini-nortelog'              
+
+$ make start
+k3d cluster start mini-nortelog
+[36mINFO[0m[0001] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0001] Starting new tools node...                   
+[36mINFO[0m[0001] Starting node 'k3d-mini-nortelog-tools'      
+[36mINFO[0m[0002] HostIP: using network gateway 172.24.0.1 address 
+[36mINFO[0m[0002] Starting cluster 'mini-nortelog'             
+[36mINFO[0m[0002] Starting servers...                          
+[36mINFO[0m[0004] Starting node 'k3d-mini-nortelog-server-0'   
+[36mINFO[0m[0011] Starting agents...                           
+[36mINFO[0m[0013] Starting node 'k3d-mini-nortelog-agent-1'    
+[36mINFO[0m[0013] Starting node 'k3d-mini-nortelog-agent-0'    
+[36mINFO[0m[0016] Starting helpers...                          
+[36mINFO[0m[0016] Starting node 'k3d-mini-nortelog-serverlb'   
+[36mINFO[0m[0023] Injecting records for hostAliases (incl. host.k3d.internal) and for 4 network members into CoreDNS configmap... 
+[36mINFO[0m[0026] Started cluster 'mini-nortelog'              
+
+$ kubectl wait --for=condition=available deployment --all
+deployment.apps/adminer condition met
+deployment.apps/envios condition met
+deployment.apps/postgres condition met
+deployment.apps/web condition met
+
+$ SELECT * FROM envios;
+ id |  destino  |   estado    
+----+-----------+-------------
+  1 | Bilbao    | En reparto
+  2 | Santander | En tránsito
+  3 | Oviedo    | Entregado
+(3 rows)
+

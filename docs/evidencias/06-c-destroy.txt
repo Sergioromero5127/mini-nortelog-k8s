@@ -1,0 +1,15 @@
+$ kubectl get pods -o wide
+NAME                        READY   STATUS    RESTARTS   AGE    IP          NODE                         NOMINATED NODE   READINESS GATES
+adminer-76cf559ddf-jd8k9    1/1     Running   0          2m3s   10.42.1.3   k3d-mini-nortelog-agent-1    <none>           <none>
+envios-568f8f4fdf-9hhpq     1/1     Running   0          2m3s   10.42.2.4   k3d-mini-nortelog-server-0   <none>           <none>
+envios-568f8f4fdf-qdzsv     1/1     Running   0          2m3s   10.42.0.4   k3d-mini-nortelog-agent-0    <none>           <none>
+envios-568f8f4fdf-rmv9r     1/1     Running   0          2m3s   10.42.1.5   k3d-mini-nortelog-agent-1    <none>           <none>
+postgres-6bfd9cf6ff-78qv9   1/1     Running   0          2m3s   10.42.0.7   k3d-mini-nortelog-agent-0    <none>           <none>
+web-596b59bd64-2ssm5        1/1     Running   0          2m3s   10.42.0.5   k3d-mini-nortelog-agent-0    <none>           <none>
+web-596b59bd64-j8vq7        1/1     Running   0          2m3s   10.42.1.4   k3d-mini-nortelog-agent-1    <none>           <none>
+
+$ SELECT * FROM envios;
+ERROR:  relation "envios" does not exist
+LINE 1: SELECT * FROM envios;
+                      ^
+command terminated with exit code 1

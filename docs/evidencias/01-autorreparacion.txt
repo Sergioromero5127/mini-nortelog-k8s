@@ -1,0 +1,23 @@
+$ kubectl get pods -l app=web -o wide
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE                        NOMINATED NODE   READINESS GATES
+web-596b59bd64-fp4d9   1/1     Running   0          4m27s   10.42.1.5   k3d-mini-nortelog-agent-1   <none>           <none>
+web-596b59bd64-x5c7h   1/1     Running   0          4m27s   10.42.0.5   k3d-mini-nortelog-agent-0   <none>           <none>
+
+$ kubectl delete pod/web-596b59bd64-fp4d9 --wait=false
+pod "web-596b59bd64-fp4d9" deleted from mini-nortelog namespace
+
+$ kubectl get pods -l app=web   (justo después)
+NAME                   READY   STATUS              RESTARTS   AGE
+web-596b59bd64-7f6bp   0/1     ContainerCreating   0          0s
+web-596b59bd64-fp4d9   1/1     Terminating         0          4m28s
+web-596b59bd64-x5c7h   1/1     Running             0          4m28s
+
+$ kubectl get pods -l app=web -o wide   (10 s después)
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE                         NOMINATED NODE   READINESS GATES
+web-596b59bd64-7f6bp   1/1     Running   0          10s     10.42.2.6   k3d-mini-nortelog-server-0   <none>           <none>
+web-596b59bd64-x5c7h   1/1     Running   0          4m38s   10.42.0.5   k3d-mini-nortelog-agent-0    <none>           <none>
+
+$ make test
+OK   web.nortelog.localhost (HTTP 200)
+OK   envios.nortelog.localhost (HTTP 200)
+OK   adminer.nortelog.localhost (HTTP 200)

@@ -1,0 +1,16 @@
+$ kubectl get pods -l app=envios -o wide
+NAME                      READY   STATUS    RESTARTS   AGE    IP          NODE                         NOMINATED NODE   READINESS GATES
+envios-568f8f4fdf-gcqtl   1/1     Running   0          5m9s   10.42.2.4   k3d-mini-nortelog-server-0   <none>           <none>
+envios-568f8f4fdf-grqx6   1/1     Running   0          5m9s   10.42.1.4   k3d-mini-nortelog-agent-1    <none>           <none>
+envios-568f8f4fdf-pd46l   1/1     Running   0          5m9s   10.42.0.3   k3d-mini-nortelog-agent-0    <none>           <none>
+
+$ curl -s -H "Host: envios.nortelog.localhost" http://localhost:8080 | head -4
+Hostname: envios-568f8f4fdf-pd46l
+IP: 127.0.0.1
+IP: ::1
+IP: 10.42.0.3
+
+$ 30 peticiones a envios y cuántas atiende cada pod
+     11 Hostname: envios-568f8f4fdf-gcqtl
+      9 Hostname: envios-568f8f4fdf-grqx6
+     10 Hostname: envios-568f8f4fdf-pd46l

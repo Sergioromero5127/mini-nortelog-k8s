@@ -1,0 +1,8 @@
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE                         NOMINATED NODE   READINESS GATES
+adminer-76cf559ddf-8ms9m    1/1     Running   0          4m56s   10.42.2.30   k3d-mini-nortelog-server-0   <none>           <none>
+envios-568f8f4fdf-9fd98     1/1     Running   0          4m56s   10.42.2.31   k3d-mini-nortelog-server-0   <none>           <none>
+envios-568f8f4fdf-d2pzv     1/1     Running   0          4m56s   10.42.0.29   k3d-mini-nortelog-agent-0    <none>           <none>
+envios-568f8f4fdf-vb9l9     1/1     Running   0          4m56s   10.42.1.22   k3d-mini-nortelog-agent-1    <none>           <none>
+postgres-6bfd9cf6ff-9dmmn   1/1     Running   0          4m56s   10.42.0.34   k3d-mini-nortelog-agent-0    <none>           <none>
+web-596b59bd64-55b5k        1/1     Running   0          4m56s   10.42.0.30   k3d-mini-nortelog-agent-0    <none>           <none>
+web-596b59bd64-p6mzs        1/1     Running   0          4m56s   10.42.1.23   k3d-mini-nortelog-agent-1    <none>           <none>
