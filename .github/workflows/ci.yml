@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: yamllint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yamllint
+          yamllint k8s k3d .github
+
+      - name: kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          sudo install -m 0755 kubeconform /usr/local/bin/kubeconform
+          kubectl kustomize k8s | kubeconform -strict -summary
+
+      - name: gitleaks
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz | tar xz
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+          gitleaks detect --source . --redact -v
+
+  desplegar:
+    needs: validar
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar k3d
+        run: curl -fsSL https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=v5.9.0 bash
+
+      - name: Instalar kubectl
+        run: |
+          curl -fsSLo kubectl https://dl.k8s.io/release/v1.34.2/bin/linux/amd64/kubectl
+          sudo install -m 0755 kubectl /usr/local/bin/kubectl
+          kubectl version --client
+
+      - name: Crear el clúster
+        run: make cluster
+
+      - name: Crear el Secret desde .env.example
+        run: |
+          cp .env.example .env
+          make secret
+
+      - name: Desplegar
+        run: make deploy
+
+      - name: Comprobar las tres URLs
+        run: make test
+
+      - name: Diagnóstico si falla
+        if: failure()
+        run: |
+          kubectl get pods -A -o wide
+          kubectl -n mini-nortelog describe pods
+          kubectl -n mini-nortelog get events --sort-by=.lastTimestamp
+
+      - name: Borrar el clúster
+        if: always()
+        run: make destroy
