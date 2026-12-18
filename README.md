@@ -66,10 +66,11 @@ Ninguna imagen usa la etiqueta `latest`. Todos los manifiestos llevan las etique
 
 Versiones con las que se ha probado:
 
-- Ubuntu sobre WSL2 con **15Gi** de RAM disponibles en WSL
+- Ubuntu sobre WSL2 con **15Gi** de RAM asignados a WSL
 - Docker (servidor): **29.9.2**
 - k3d version v5.9.0
-- Client Version: v1.37.2
+- kubectl (cliente): v1.37.2
+  (el servidor es K3s v1.34; kubectl admite una diferencia de ±1 versión menor, así que lo recomendable es usar una 1.33–1.35; el CI usa kubectl v1.34.2)
 - GNU Make 4.3
 - Git y, opcionalmente, la CLI de GitHub (`gh`)
 
